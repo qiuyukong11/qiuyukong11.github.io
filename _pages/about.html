@@ -266,11 +266,11 @@ dialog img{max-height:76vh;object-fit:contain;background:white}
 }
 .name17{display:inline-flex;align-items:center;gap:9px}
 #qk17{position:relative;width:32px;height:32px;border-radius:50%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-#qk17{--phase:0}
+#qk17{--phase:0turn}
 #qk17 img{border-radius:50%}
 #qk17::before{
  content:"";position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
- background:conic-gradient(#f7cac9,#91a8d0 calc(var(--phase)*1turn),transparent 0);
+ background:conic-gradient(#f7cac9,#91a8d0 var(--phase),transparent 0);
  -webkit-mask:radial-gradient(closest-side,transparent 93%,#000 95%);
  mask:radial-gradient(closest-side,transparent 93%,#000 95%);
 }
@@ -589,5 +589,5 @@ highlight();
   <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="currentColor" d="M5 0Q5.65 5.4 10 6Q5.65 6.6 5 12Q4.35 6.6 0 6Q4.35 5.4 5 0Z"/></svg>
  </button>
 </section></dialog>
-<script src="/assets/js/qk-starlight.js"></script>
+<script src="/assets/js/qk-starlight.js?v=ring2"></script>
 </body></html>

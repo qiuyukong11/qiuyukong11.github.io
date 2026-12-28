@@ -152,7 +152,7 @@
   quote.onclick=e=>e.stopPropagation();
  function tint(){
   if(!trigger)return;
-  trigger.style.setProperty('--phase',count/13);
+  trigger.style.setProperty('--phase',(count/13)+'turn');
  }
  function reset(){clearTimeout(timer);count=0;tint()}
  function play(){reset();if(sky.open)return;choose();sky.showModal();rebuild();start=performance.now();draw(start)}
