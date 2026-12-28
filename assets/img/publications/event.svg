@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="476" viewBox="0 0 540 238">
+<title>Few-shot event-based action recognition schematic</title>
+<defs><g id="pose" stroke-linecap="round" stroke-width="5" stroke-dasharray="1 6" fill="none"><circle cx="0" cy="-35" r="10"/><path d="M0-20v40L-23 51M0 20L19 49M0-13L-20-4-31-16M0-13L21-21 25-43"/></g></defs>
+<rect width="540" height="238" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#31415d" text-anchor="middle" font-size="16">
+<rect x="10" y="36" width="119" height="142" rx="8" fill="#f1f4fb"/>
+<use href="#pose" x="61" y="105" stroke="#4775b2"/><use href="#pose" x="72" y="105" stroke="#cf6078"/>
+<path d="M137 107h24l-7-7m7 7-7 7M312 107h20l-7-7m7 7-7 7" stroke="#617c9e" stroke-width="3" fill="none"/>
+<rect x="169" y="64" width="135" height="86" rx="8" fill="#dfe9fa"/><text x="236" y="102">Noise-aware</text><text x="236" y="123">event encoder</text>
+<rect x="340" y="64" width="188" height="86" rx="8" fill="#fae1e3"/><text x="434" y="102">Distilled prototypical</text><text x="434" y="123">distance fusion</text>
+<text x="70" y="25">Event stream</text><text x="270" y="214" font-size="15">Few-shot action recognition · Method illustration</text></g></svg>

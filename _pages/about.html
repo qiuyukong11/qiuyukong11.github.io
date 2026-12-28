@@ -1,0 +1,524 @@
+---
+layout: null
+title: About
+permalink: /
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/qk-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/icons/qk.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/qk-180.png">
+<title>Qiuyu Kong · Computer Vision</title>
+<meta name="description" content="Qiuyu Kong, PhD student at Sapienza University of Rome and the University of Verona. Egocentric video understanding, segmentation and vision-language learning.">
+<script>
+const root=document.documentElement, systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try { preference=localStorage.getItem('qiuyu-theme') } catch {}
+function setTheme(){ root.dataset.theme=preference || (systemTheme.matches?'dark':'light') }
+setTheme();
+</script>
+<style>
+@font-face {
+  font-family:"Source Sans Pro";
+  font-weight:400;
+  font-display:swap;
+  src:url("/assets/fonts/source-sans-pro/regular.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Source Sans Pro";
+  font-weight:600;
+  font-display:swap;
+  src:url("/assets/fonts/source-sans-pro/semibold.woff2") format("woff2");
+}
+:root {
+  color-scheme:light;
+  --bg:#fff; --ink:#242932; --text:#393f48; --muted:#646b78;
+  --link:#3f6294; --author:#a14a62; --pink:#f7cac9; --blue:#91a8d0;
+  --line:#dce1e8; --tint:#f3f6fb; --bar:rgba(255,255,255,.96);
+  --rail:224px; --gutter:44px;
+  --sans:"Source Sans Pro",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  scroll-padding-top:94px;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#191c22; --ink:#f3f1ef; --text:#d5d9e0; --muted:#a9b0be;
+  --link:#afc8ed; --author:var(--pink); --line:#444b57;
+  --tint:#252c37; --bar:rgba(25,28,34,.96);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.58 var(--sans);-webkit-font-smoothing:antialiased}
+main,.row,footer{width:min(932px,90%);margin:0 auto}
+a{color:var(--link);text-decoration:none;text-underline-offset:.2em}
+a:hover{text-decoration:underline}
+button{color:inherit;font:inherit;cursor:pointer;background:none;padding:0;border:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+::selection{background:var(--pink);color:#242932}
+img{display:block;width:100%;height:auto}
+svg{width:20px;height:20px;fill:currentColor}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3,.identity,.brand{font-family:var(--sans);font-weight:600;color:var(--ink);letter-spacing:-.018em}
+h1,h2{font-size:29px;line-height:1.18;text-wrap:balance}
+strong{font-weight:600;color:var(--ink)}
+/* Navigation */
+header{position:sticky;top:0;z-index:3;background:var(--bar);backdrop-filter:blur(14px)}
+.row,nav,.social,footer,.section-title{display:flex;align-items:center;justify-content:space-between}
+.row{height:72px}
+.brand{font-size:20px;display:inline-flex;align-items:center;gap:8px}
+nav{gap:25px;font-size:16px}
+nav a,.placeholder{color:var(--muted);padding:7px 0}
+nav a{position:relative}
+nav a[aria-current],nav a:hover{color:var(--ink)}
+nav a[aria-current]:after,nav a:hover:after{
+  content:"";position:absolute;inset:auto 0 1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+}
+nav a:hover,.brand:hover,.social a:hover{text-decoration:none}
+.placeholder{cursor:default}
+#theme,.social a,dialog button{display:grid;place-items:center;width:34px;height:34px;color:var(--text);border-radius:50%}
+#theme:hover,.social a:hover,dialog button:hover{color:var(--link);background:var(--tint)}
+#theme{position:relative}
+#theme .specks{position:absolute;inset:0;pointer-events:none;opacity:0}
+#theme .specks i{position:absolute;border-radius:50%;width:3px;height:3px;background:var(--blue)}
+#theme .specks i:first-child{top:3px;right:9px}
+#theme .specks i:nth-child(2){top:9px;right:3px;background:#df9da9}
+#theme .specks i:last-child{bottom:4px;left:5px;background:#b3a5cc}
+#theme:focus-visible .specks{opacity:1}
+@media (hover:hover) and (pointer:fine){#theme:hover .specks{opacity:1}}
+@media (prefers-reduced-motion:no-preference){#theme .specks{transition:opacity .22s ease}}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+/* Profile */
+#about,article{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter)}
+#about{align-items:center;margin-top:38px}
+aside{text-align:center;padding-top:5px}
+.portrait{width:154px;margin:0 auto 18px}
+.portrait img{border-radius:50%;box-shadow:0 0 0 4px var(--bg),-3px -2px 0 4px var(--pink),3px 2px 0 4px var(--blue)}
+.identity{font-size:23px;line-height:1.35}
+.identity span{font:400 13px/1.5 "PingFang SC","Noto Sans SC",sans-serif;color:var(--muted);margin-left:4px;letter-spacing:.04em;vertical-align:2px;white-space:nowrap}
+.schools,.location{font-size:15px;line-height:1.42}
+.schools{margin-top:7px}
+.location{color:var(--muted);margin-top:3px}
+.social{max-width:154px;margin:8px auto 0}
+.social svg{width:18px;height:18px}
+.bio p{margin-top:12px;line-height:1.58;text-wrap:pretty}
+.bio a{color:var(--link)}
+/* Updates and teaching */
+#publications,#experience{margin-top:62px}
+#news{margin-top:62px}
+#news .section-title{margin-bottom:20px}
+#news dl div{display:grid;grid-template-columns:78px 1fr;gap:13px;padding:3px 0}
+dt{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:25px}
+#news dd{font-size:16px;line-height:25px}
+#news dd span{font-size:14px;margin-right:3px}
+#news strong{color:var(--link);font-weight:600}
+#experience dl{margin-top:24px}
+#experience dl>div{display:grid;grid-template-columns:112px calc(var(--rail) - 112px) minmax(0,1fr);align-items:baseline}
+#experience dl>div dd:last-child{margin-left:var(--gutter);font-size:17px}
+.category{justify-self:start}
+.category span{
+  display:inline-block;padding:3px 12px;border-radius:999px;
+  background:#eaf0fa;color:#435e88;font-size:13px;font-weight:600;line-height:1.45;
+}
+[data-theme=dark] .category span{background:#293951;color:#c5d8f6}
+.course-meta{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+/* Selected publications */
+.section-title{align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.legend{font-size:14px;color:var(--muted)}
+.legend b,.authors strong,.authors sup{color:var(--author)}
+article{align-items:start}
+article:target h3 a{color:var(--link)}
+article+article{margin-top:40px}
+article>div:first-child{margin-top:5px}
+.thumb{display:flex;width:100%;align-items:center;justify-content:center;cursor:zoom-in;background:#fff;border-radius:7px;overflow:hidden}
+.thumb img{max-height:162px;object-fit:contain}
+[data-theme=dark] .thumb{padding:5px}
+.thumb:focus-visible{outline:2px solid var(--link);outline-offset:5px}
+@media (hover:hover) and (pointer:fine){
+  .thumb:hover{
+    box-shadow:-7px 5px 20px -7px rgba(235,162,174,.38),
+                8px 7px 22px -8px rgba(114,151,208,.42),
+                0 3px 9px -5px rgba(32,43,66,.14);
+  }
+  [data-theme=dark] .thumb:hover{
+    box-shadow:-7px 4px 22px -8px rgba(247,202,201,.27),
+                8px 6px 24px -8px rgba(145,168,208,.38);
+  }
+}
+h3{font-size:20px;line-height:1.26;letter-spacing:-.009em;text-wrap:pretty}
+h3 a{color:var(--ink)}
+h3 a:hover{color:var(--link)}
+.authors,.outlet{font-size:15.5px;line-height:1.44}
+.authors{margin-top:7px}
+.authors sup{line-height:0}
+.outlet{margin-top:3px;color:var(--muted);font-size:15px}
+.kind{font-size:14px;font-weight:600;white-space:nowrap;margin-right:3px}
+.kind.preprint{color:var(--muted)}
+.short-venue{font-weight:600;color:var(--link);white-space:nowrap}
+.resources{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.resources a,.resources button{font:600 12.5px/1.3 var(--sans);color:var(--link);border:1px solid var(--line);border-radius:5px;padding:4px 10px;min-height:26px}
+.resources :is(a,button){position:relative}
+.resources :is(a,button)::after{
+  content:"";position:absolute;bottom:-1px;left:50%;width:17px;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--blue));
+  border-radius:2px;transform:translateX(-50%) scaleX(0);
+}
+.resources :is(a,button):focus-visible::after,
+.resources button[aria-expanded="true"]::after{transform:translateX(-50%) scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+  .resources :is(a,button):hover::after{transform:translateX(-50%) scaleX(1)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .resources :is(a,button)::after{transition:transform 170ms ease-out}
+}
+.resources a:first-child{background:var(--tint);border-color:transparent}
+.resources :is(a,button):hover,.resources button[aria-expanded=true]{background:var(--tint);border-color:var(--blue);text-decoration:none}
+.panel{font-size:15px;margin-top:14px;padding:12px 16px;background:var(--tint);border-left:2px solid var(--blue)}
+.panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:0}
+footer{display:grid;grid-template-columns:1fr auto 1fr;padding:76px 0 36px;color:var(--muted);font-size:13px}
+footer a{justify-self:end}
+.signature{display:flex;align-items:center;gap:7px;padding:8px 0;opacity:.8}
+.signature span{display:flex;gap:3px}
+.signature i{width:4px;height:4px;border-radius:50%;background:var(--pink)}
+.signature span:nth-child(2) i{background:var(--blue)}
+.signature span:last-child i{background:#c9bddb}
+@media(max-width:400px){
+  .signature{gap:5px}
+  .signature span{gap:2px}
+  .signature i{width:3px;height:3px}
+  footer{font-size:12px}
+}
+dialog{background:var(--bg);border:none;border-radius:8px;padding:14px;width:min(94vw,1250px);color:var(--text)}
+dialog::backdrop{background:#0d1421c9}
+dialog div{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;margin-bottom:10px}
+dialog button{font-size:24px;flex-shrink:0}
+dialog img{max-height:76vh;object-fit:contain;background:white}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a,button{transition:background-color .15s,color .15s,border-color .15s}
+  .thumb{transition:transform .24s ease,box-shadow .24s ease}
+  #theme svg{transition:transform .32s ease}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .thumb:hover{transform:translateY(-2px)}
+  #theme:hover svg{transform:rotate(17deg)}
+}
+@media(max-width:880px){
+  :root{--rail:190px;--gutter:28px}
+  nav{gap:18px}
+  #experience dl>div{grid-template-columns:108px 82px minmax(0,1fr)}
+  .identity{font-size:20px}
+  .bio p{font-size:16px}
+  #news dl div{grid-template-columns:75px 1fr}
+}
+@media(max-width:720px){
+  :root{scroll-padding-top:108px}
+  main,.row,footer{width:89%}
+  .row{height:auto;display:block;padding:12px 0 6px}
+  #theme{position:absolute;top:9px;right:5.5%}
+  nav{gap:0;justify-content:space-between;font-size:clamp(13px,3.5vw,15px);margin-top:4px}
+  .brand{font-size:20px}
+  h1,h2{font-size:27px}
+  #about,#news,article{display:block}
+  #about{margin-top:24px}
+  aside{display:grid;grid-template-columns:112px 1fr;column-gap:22px;text-align:left;align-items:center;width:fit-content;margin:0 auto 32px}
+  .portrait{width:100%;grid-row:1/5;margin:0}
+  .identity span{font-size:12px;margin-left:2px}
+  .schools,.location{font-size:13px;margin-top:3px}
+  .social{margin:4px 0 0 -7px}
+  #publications,#experience{margin-top:44px}
+  #news{margin-top:44px}
+  #news dl,#experience dl{margin-top:16px}
+  #news dl div{grid-template-columns:65px 1fr;gap:9px}
+  #news dd,dt{font-size:15px;line-height:1.48}
+  .section-title{display:block;margin-bottom:23px}
+  .legend{margin-top:8px;font-size:12px}
+  article+article{margin-top:38px}
+  .thumb{width:100%;margin:0 auto 16px}
+  .thumb img{max-height:190px}
+  h3{font-size:19px}
+  .resources :is(a,button){padding:7px 10px;min-height:33px}
+  #experience dl>div{grid-template-columns:110px 1fr;row-gap:9px}
+  #experience dl>div dd:last-child{margin:0;grid-column:1/-1}
+  footer{padding:52px 0 24px}
+}
+@media(max-width:390px){
+  aside{grid-template-columns:88px 1fr;column-gap:15px}
+  .identity{font-size:19px}
+  .schools,.location{font-size:12px}
+  nav{font-size:13px}
+}
+@media print{
+  :root,:root[data-theme=dark]{--bg:white;--ink:black;--text:black;--muted:#444;--link:#333;--author:#222;color-scheme:light}
+  header,footer,.social,.resources,aside,#news,.panel,dialog{display:none!important}
+  main{width:100%}
+  main:before{content:"Qiuyu Kong · qiuyu.kong11@gmail.com";font:600 18pt var(--sans)}
+  #about{display:block;margin-top:12px}
+  #publications,#experience{margin-top:24px}
+  article{break-inside:avoid}
+  article+article{margin-top:20px}
+  h1,h2{font-size:16pt}
+  body,h3,.authors,.outlet{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header><div class="row"><a class="brand" href="#about">Qiuyu Kong</a>
+<nav aria-label="Main"><a href="#about" aria-current="location">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Experience</a><span class="placeholder" aria-disabled="true" title="CV coming soon">CV</span>
+<button id="theme" type="button" aria-label="Toggle dark mode">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="none"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<span class="specks" aria-hidden="true"><i></i><i></i><i></i></span>
+</button></nav></div></header>
+<main>
+<section id="about">
+<aside>
+<div class="portrait"><img src="/assets/img/prof_pic.jpg" alt="Qiuyu Kong’s illustrated avatar" width="724" height="724"></div>
+<div class="identity">Qiuyu Kong <span lang="zh-Hans">孔秋雨</span></div>
+<div class="schools">Sapienza University of Rome<br>University of Verona</div>
+<div class="location">Verona, Italy</div>
+<div class="social">
+<a href="mailto:qiuyu.kong11@gmail.com" aria-label="Email Qiuyu Kong" title="qiuyu.kong11@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></g></svg></a>
+<a href="https://github.com/qiuyukong11" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.57.11.78-.24.78-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.84 1.18 3.09 0 4.42-2.69 5.4-5.25 5.68.42.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg></a>
+<a href="https://scholar.google.com/citations?user=UrYwPfgAAAAJ&amp;sortby=pubdate" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9.5 12 0l12 9.5-5.3 4.3a7.4 7.4 0 0 0-13.4 0Z"/><circle cx="12" cy="17" r="6.4"/></svg></a>
+<a href="https://www.linkedin.com/feed/" aria-label="LinkedIn feed" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.5 8h3.2v10.6H4.5ZM6.1 3.8a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72ZM10 9h3.1v1.45c.45-.85 1.5-1.75 3.16-1.75 3.38 0 4 2.2 4 5.08v5.82H17v-5.16c0-1.24-.03-2.83-1.73-2.83-1.73 0-2 1.35-2 2.74v5.25H10Z"/></svg></a>
+</div></aside>
+<div class="bio">
+<h1>About me</h1>
+<p>I’m a PhD student in Italy’s National PhD Programme in Artificial Intelligence at <a href="https://www.uniroma1.it/en">Sapienza University of Rome</a>. I’m based at the <a href="https://www.univr.it/en/">University of Verona</a>, advised by Prof. <a href="https://scholar.google.com/citations?user=LbgTPRwAAAAJ">Marco Cristani</a> and Dr. <a href="https://www.yimingwang.me/">Yiming Wang</a>.</p>
+<p>My research focuses on egocentric video understanding, video object segmentation, vision-language learning, and few-shot learning.</p>
+<p>I earned my MSc in Control Science and Engineering from the National University of Defense Technology in 2024 and my BSc in Computer Science and Technology from Anhui University in 2021.</p>
+</div></section>
+<section id="news"><div class="section-title"><h2>News</h2></div>
+<dl>
+<div><dt><time datetime="2026-11">Nov 2026</time></dt><dd><span aria-hidden="true">🎉</span> One paper has been accepted by <a href="#bimd"><strong>Neurocomputing</strong></a>.</dd></div>
+<div><dt><time datetime="2026-09">Sep 2026</time></dt><dd><span aria-hidden="true">🎉</span> One paper has been accepted to <a href="#rosa"><strong>NeurIPS 2026</strong></a>.</dd></div>
+<div><dt><time datetime="2026-04">Apr 2026</time></dt><dd><span aria-hidden="true">🎉</span> One paper has been accepted to <a href="#sam3"><strong>ICIP 2026</strong></a>.</dd></div>
+<div><dt><time datetime="2026-02">Feb 2026</time></dt><dd><span aria-hidden="true">🎉</span> One paper has been accepted to <a href="#structxlip"><strong>CVPR 2026</strong></a>.</dd></div>
+<div><dt>Nov 2025</dt><dd>I started my PhD at Sapienza University of Rome, based in Verona.</dd></div>
+</dl></section>
+<section id="publications"><div class="section-title"><h2>Selected Publications</h2>
+<p class="legend"><b>*</b> Equal contribution &nbsp; · &nbsp; <b>†</b> Corresponding author</p></div>
+<article id="vostra">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 1 · Tracing a carrot through a cooking video"><img src="/assets/img/publications/vostra.jpg" alt="Figure 1 · Tracing a carrot through a cooking video" loading="lazy"></button></div>
+<div><h3><a href="https://arxiv.org/abs/2612.08147">From Carrot to Soup: Tracing Ingredients Across Long Procedural Videos</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong>, Zanxi Ruan, Marco Cristani, Yiming Wang</p>
+<p class="outlet"><span class="kind preprint" title="Preprint">[Preprint]</span> arXiv preprint, 2026</p>
+<div class="resources"><a href="https://arxiv.org/abs/2612.08147">Paper</a><button type="button" aria-controls="vostra-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="vostra-BIB" aria-expanded="false">BIB</button><a href="https://arxiv.org/html/2612.08147">HTML</a><a href="https://arxiv.org/pdf/2612.08147">PDF</a><a href="https://intelligolabs.github.io/epic-vostra/">Project</a><a href="https://huggingface.co/datasets/qiuyuii/epic-vostra">Dataset</a></div>
+<div id="vostra-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>We study how to segment an ingredient and recognize its changing state over a full cooking video. EPIC-VOSTRA covers 158 videos. MemTrace uses a memory of earlier observations to follow ingredients through interruptions and transformations.</div>
+<div id="vostra-BIB" class="panel" hidden><pre>@article{kong2026vostra,
+  title = {From Carrot to Soup: Tracing Ingredients Across Long Procedural Videos},
+  author = {Qiuyu Kong and Zanxi Ruan and Marco Cristani and Yiming Wang},
+  year = {2026},
+  journal = {arXiv preprint arXiv:2612.08147},
+  eprint = {2612.08147},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2612.08147}
+}</pre></div>
+</div></article>
+<article id="bimd">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 2 · Beneficial information maximization and disentanglement"><img src="/assets/img/publications/bimd.jpg" alt="Figure 2 · Beneficial information maximization and disentanglement" loading="lazy"></button></div>
+<div><h3><a href="https://doi.org/10.1016/j.neucom.2026.135840">Beneficial Information Maximization and Disentanglement for Unsupervised Domain Adaptive Object Detection</a></h3>
+<p class="authors">Jiangming Chen<sup title="Equal contribution">*</sup>, <strong>Qiuyu Kong</strong><sup title="Equal contribution">*</sup>, Zanxi Ruan, Yanxiang Ling, Yingmei Wei, Marco Cristani</p>
+<p class="outlet"><span class="kind j" title="Journal article">[J]</span> Neurocomputing, 2026</p>
+<div class="resources"><a href="https://doi.org/10.1016/j.neucom.2026.135840">Paper</a><button type="button" aria-controls="bimd-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="bimd-BIB" aria-expanded="false">BIB</button></div>
+<div id="bimd-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>BIMD adapts an object detector trained on labeled images to an unlabeled target domain. It learns which features remain useful for detection under a domain shift and suppresses redundant information before aligning the two domains.</div>
+<div id="bimd-BIB" class="panel" hidden><pre>@article{chen2026bimd,
+  title = {Beneficial Information Maximization and Disentanglement for Unsupervised Domain Adaptive Object Detection},
+  author = {Jiangming Chen and Qiuyu Kong and Zanxi Ruan and Yanxiang Ling and Yingmei Wei and Marco Cristani},
+  year = {2026},
+  journal = {Neurocomputing},
+  volume = {715},
+  pages = {135840},
+  doi = {10.1016/j.neucom.2026.135840}
+}</pre></div>
+</div></article>
+<article id="rosa">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 3 · The two stages of RoSA"><img src="/assets/img/publications/rosa.jpg" alt="Figure 3 · The two stages of RoSA" loading="lazy"></button></div>
+<div><h3><a href="https://arxiv.org/abs/2610.31005">Mitigating Saliency Collapse: Robust Saliency-Aware Long-Text Image-Text Alignment</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong>, Zanxi Ruan, Marco Cristani, Yiming Wang</p>
+<p class="outlet"><span class="kind c" title="Conference paper">[C]</span> Advances in Neural Information Processing Systems <span class="short-venue">(NeurIPS 2026)</span></p>
+<div class="resources"><a href="https://arxiv.org/abs/2610.31005">Paper</a><button type="button" aria-controls="rosa-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="rosa-BIB" aria-expanded="false">BIB</button><a href="https://arxiv.org/html/2610.31005">HTML</a><a href="https://arxiv.org/pdf/2610.31005">PDF</a><a href="https://github.com/intelligolabs/RoSA">Code</a></div>
+<div id="rosa-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>A model can match a long caption to an image while ignoring less prominent details. RoSA separates salient and contextual views of the image and text, then trains the model to align both views.</div>
+<div id="rosa-BIB" class="panel" hidden><pre>@inproceedings{kong2026rosa,
+  title = {Mitigating Saliency Collapse: Robust Saliency-Aware Long-Text Image-Text Alignment},
+  author = {Qiuyu Kong and Zanxi Ruan and Marco Cristani and Yiming Wang},
+  year = {2026},
+  booktitle = {Advances in Neural Information Processing Systems},
+  eprint = {2610.31005},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2610.31005}
+}</pre></div>
+</div></article>
+<article id="sam3">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 2 · Zero-shot, few-shot and supervised evaluation of SAM3"><img src="/assets/img/publications/sam3.jpg" alt="Figure 2 · Zero-shot, few-shot and supervised evaluation of SAM3" loading="lazy"></button></div>
+<div><h3><a href="https://arxiv.org/abs/2604.18225">Is SAM3 Ready for Pathology Segmentation?</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong>, Shakiba Sharifi, Yiming Wang, Marco Cristani, Zanxi Ruan</p>
+<p class="outlet"><span class="kind c" title="Conference paper">[C]</span> IEEE International Conference on Image Processing <span class="short-venue">(ICIP 2026)</span></p>
+<div class="resources"><a href="https://arxiv.org/abs/2604.18225">Paper</a><button type="button" aria-controls="sam3-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="sam3-BIB" aria-expanded="false">BIB</button><a href="https://arxiv.org/html/2604.18225">HTML</a><a href="https://arxiv.org/pdf/2604.18225">PDF</a></div>
+<div id="sam3-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>How well does SAM3 segment tissues and nuclei in pathology images? We evaluate prompts and adaptation strategies across zero-shot, few-shot and fully supervised settings to identify when domain-specific training helps.</div>
+<div id="sam3-BIB" class="panel" hidden><pre>@inproceedings{kong2026sam3,
+  title = {Is SAM3 Ready for Pathology Segmentation?},
+  author = {Qiuyu Kong and Shakiba Sharifi and Yiming Wang and Marco Cristani and Zanxi Ruan},
+  year = {2026},
+  booktitle = {IEEE International Conference on Image Processing},
+  eprint = {2604.18225},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2604.18225}
+}</pre></div>
+</div></article>
+<article id="structxlip">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 3 · StructXLIP training and local alignment"><img src="/assets/img/publications/structxlip.jpg" alt="Figure 3 · StructXLIP training and local alignment" loading="lazy"></button></div>
+<div><h3><a href="https://arxiv.org/abs/2602.20089">StructXLIP: Enhancing Vision-Language Models with Multimodal Structural Cues</a></h3>
+<p class="authors">Zanxi Ruan, Songqun Gao, <strong>Qiuyu Kong</strong><sup title="Corresponding author">†</sup>, Yiming Wang, Marco Cristani</p>
+<p class="outlet"><span class="kind c" title="Conference paper">[C]</span> IEEE/CVF Conference on Computer Vision and Pattern Recognition <span class="short-venue">(CVPR 2026)</span></p>
+<div class="resources"><a href="https://arxiv.org/abs/2602.20089">Paper</a><button type="button" aria-controls="structxlip-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="structxlip-BIB" aria-expanded="false">BIB</button><a href="https://arxiv.org/html/2602.20089">HTML</a><a href="https://arxiv.org/pdf/2602.20089">PDF</a><a href="https://eveleslie.github.io/structxlip-web/">Project</a><a href="https://github.com/intelligolabs/StructXLIP">Code</a></div>
+<div id="structxlip-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>StructXLIP pairs edge maps with descriptions of visual structure. It learns correspondences between edges and phrases while preserving the original relationship between color images and text.</div>
+<div id="structxlip-BIB" class="panel" hidden><pre>@inproceedings{ruan2026structxlip,
+  title = {StructXLIP: Enhancing Vision-Language Models with Multimodal Structural Cues},
+  author = {Zanxi Ruan and Songqun Gao and Qiuyu Kong and Yiming Wang and Marco Cristani},
+  year = {2026},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  pages = {17292--17302},
+  eprint = {2602.20089},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2602.20089}
+}</pre></div>
+</div></article>
+<article id="event">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Method illustration · Event encoding and distance fusion"><img src="/assets/img/publications/event.svg" alt="Method illustration · Event encoding and distance fusion" loading="lazy"></button></div>
+<div><h3><a href="https://doi.org/10.1016/j.neunet.2025.107750">Few-Shot Event-Based Action Recognition</a></h3>
+<p class="authors">Zanxi Ruan, Nan Pu, Jiangming Chen, Songqun Gao, Yanming Guo, <strong>Qiuyu Kong</strong>, Yuxiang Xie, Yingmei Wei</p>
+<p class="outlet"><span class="kind j" title="Journal article">[J]</span> Neural Networks, 2025</p>
+<div class="resources"><a href="https://doi.org/10.1016/j.neunet.2025.107750">Paper</a><button type="button" aria-controls="event-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="event-BIB" aria-expanded="false">BIB</button><a href="https://www.sciencedirect.com/science/article/pii/S0893608025006306">HTML</a></div>
+<div id="event-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>We study how to recognize actions from event cameras with only a few labeled examples. A noise-aware encoder retains temporal cues, and a distilled prototypical distance fusion module combines evidence for classification.</div>
+<div id="event-BIB" class="panel" hidden><pre>@article{ruan2025event,
+  title = {Few-Shot Event-Based Action Recognition},
+  author = {Zanxi Ruan and Nan Pu and Jiangming Chen and Songqun Gao and Yanming Guo and Qiuyu Kong and Yuxiang Xie and Yingmei Wei},
+  year = {2025},
+  journal = {Neural Networks},
+  volume = {191},
+  pages = {107750},
+  doi = {10.1016/j.neunet.2025.107750}
+}</pre></div>
+</div></article>
+<article id="fusion">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 2 · Dual-branch fusion and style modulation"><img src="/assets/img/publications/fusion.jpg" alt="Figure 2 · Dual-branch fusion and style modulation" loading="lazy"></button></div>
+<div><h3><a href="https://doi.org/10.1145/3664647.3681667">Dual-Branch Fusion with Style Modulation for Cross-Domain Few-Shot Semantic Segmentation</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong><sup title="Equal contribution">*</sup>, Jiangming Chen<sup title="Equal contribution">*</sup>, Jie Jiang, Zanxi Ruan, Lai Kang</p>
+<p class="outlet"><span class="kind c" title="Conference paper">[C]</span> 32nd ACM International Conference on Multimedia <span class="short-venue">(ACM MM 2024)</span></p>
+<div class="resources"><a href="https://doi.org/10.1145/3664647.3681667">Paper</a><button type="button" aria-controls="fusion-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="fusion-BIB" aria-expanded="false">BIB</button><a href="https://openreview.net/pdf/68ac49270f55aed1141f2b48263c7158e1aba3cd.pdf">PDF</a></div>
+<div id="fusion-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>A segmentation model trained on one image domain may fail on a new one, even with labeled examples. We combine two prediction branches with style modulation to adapt to the appearance of the target domain.</div>
+<div id="fusion-BIB" class="panel" hidden><pre>@inproceedings{kong2024fusion,
+  title = {Dual-Branch Fusion with Style Modulation for Cross-Domain Few-Shot Semantic Segmentation},
+  author = {Qiuyu Kong and Jiangming Chen and Jie Jiang and Zanxi Ruan and Lai Kang},
+  year = {2024},
+  booktitle = {32nd ACM International Conference on Multimedia},
+  pages = {2166--2174},
+  doi = {10.1145/3664647.3681667}
+}</pre></div>
+</div></article>
+<article id="hierarchical">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 3 · Hierarchical bidirectional aggregation"><img src="/assets/img/publications/hierarchical.jpg" alt="Figure 3 · Hierarchical bidirectional aggregation" loading="lazy"></button></div>
+<div><h3><a href="https://doi.org/10.1007/s13735-023-00282-9">Hierarchical Bidirectional Aggregation with Prior Guided Transformer for Few-Shot Segmentation</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong>, Jie Jiang, Junyan Yang, Qi Wang</p>
+<p class="outlet"><span class="kind j" title="Journal article">[J]</span> International Journal of Multimedia Information Retrieval <span class="short-venue">(IJMIR 2023)</span></p>
+<div class="resources"><a href="https://doi.org/10.1007/s13735-023-00282-9">Paper</a><button type="button" aria-controls="hierarchical-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="hierarchical-BIB" aria-expanded="false">BIB</button><a href="https://link.springer.com/article/10.1007/s13735-023-00282-9">HTML</a><a href="https://link.springer.com/content/pdf/10.1007/s13735-023-00282-9.pdf">PDF</a></div>
+<div id="hierarchical-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>Objects in the same class can look very different in support and query images. Our transformer exchanges information in both directions across feature levels and uses a prior affinity map to reduce interference from irrelevant regions.</div>
+<div id="hierarchical-BIB" class="panel" hidden><pre>@article{kong2023hierarchical,
+  title = {Hierarchical Bidirectional Aggregation with Prior Guided Transformer for Few-Shot Segmentation},
+  author = {Qiuyu Kong and Jie Jiang and Junyan Yang and Qi Wang},
+  year = {2023},
+  journal = {International Journal of Multimedia Information Retrieval},
+  volume = {12},
+  pages = {17},
+  doi = {10.1007/s13735-023-00282-9}
+}</pre></div>
+</div></article>
+<article id="tracking">
+<div>
+<button class="thumb" type="button" aria-label="Enlarge Figure 2 · Adaptive fusion for object tracking"><img src="/assets/img/publications/tracking.jpg" alt="Figure 2 · Adaptive fusion for object tracking" loading="lazy"></button></div>
+<div><h3><a href="https://doi.org/10.1007/s12559-021-09864-3">An Ensemble of Complementary Models for Deep Tracking</a></h3>
+<p class="authors"><strong>Qiuyu Kong</strong>, Jin Tang, Chenglong Li, Xin Wang, Jian Zhang</p>
+<p class="outlet"><span class="kind j" title="Journal article">[J]</span> Cognitive Computation, 2022</p>
+<div class="resources"><a href="https://doi.org/10.1007/s12559-021-09864-3">Paper</a><button type="button" aria-controls="tracking-ABS" aria-expanded="false">ABS</button><button type="button" aria-controls="tracking-BIB" aria-expanded="false">BIB</button><a href="https://link.springer.com/article/10.1007/s12559-021-09864-3">HTML</a><a href="https://link.springer.com/content/pdf/10.1007/s12559-021-09864-3.pdf">PDF</a></div>
+<div id="tracking-ABS" class="panel" hidden><strong>Abstract in brief</strong><br>Different convolutional networks can capture complementary cues about a moving target. We use attention within each network and combine their predictions according to location and confidence to track the object across frames.</div>
+<div id="tracking-BIB" class="panel" hidden><pre>@article{kong2022tracking,
+  title = {An Ensemble of Complementary Models for Deep Tracking},
+  author = {Qiuyu Kong and Jin Tang and Chenglong Li and Xin Wang and Jian Zhang},
+  year = {2022},
+  journal = {Cognitive Computation},
+  volume = {14},
+  pages = {1096--1106},
+  doi = {10.1007/s12559-021-09864-3}
+}</pre></div>
+</div></article>
+</section>
+<section id="experience">
+<h2>Experience</h2>
+<dl><div><dt><time datetime="2026-03-02">Mar 02, 2026</time></dt><dd class="category"><span>Teaching</span></dd><dd><strong>Advanced Machine Learning (AMI)</strong> · Teaching Assistant<span class="course-meta">Master’s course, DIMI, University of Verona · Academic year 2025/2026</span></dd></div></dl>
+</section>
+</main>
+<dialog id="figure" aria-labelledby="figure-caption"><div><span id="figure-caption"></span><button type="button" aria-label="Close figure">×</button></div><img alt=""></dialog>
+<footer><span>© Qiuyu Kong</span><span class="signature" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span></span><a href="#about">Back to top ↑</a></footer>
+<script>
+const button=document.querySelector('#theme');
+function updateTheme(){
+  setTheme();
+  const dark=root.dataset.theme==='dark';
+  button.title=dark?'Switch to light mode':'Switch to dark mode';
+  button.setAttribute('aria-label',button.title);
+}
+updateTheme();
+systemTheme.addEventListener('change',updateTheme);
+button.addEventListener('click',()=>{
+  preference=root.dataset.theme==='dark'?'light':'dark';
+  try{localStorage.setItem('qiuyu-theme',preference)}catch{}
+  updateTheme();
+});
+const viewer=document.querySelector('#figure');
+for(const thumb of document.querySelectorAll('.thumb')){
+ thumb.addEventListener('click',()=>{
+  const img=thumb.querySelector('img');
+  viewer.querySelector('img').src=img.src;
+  viewer.querySelector('img').alt=img.alt;
+  viewer.querySelector('span').textContent=img.alt;
+  viewer.showModal();
+ });
+}
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()});
+for(const control of document.querySelectorAll('.resources button')){
+ control.addEventListener('click',()=>{
+  const panel=document.getElementById(control.getAttribute('aria-controls'));
+  const opening=panel.hidden;
+  for(const other of control.parentElement.querySelectorAll('button')){
+   other.setAttribute('aria-expanded','false');
+   document.getElementById(other.getAttribute('aria-controls')).hidden=true;
+  }
+  panel.hidden=!opening;
+  control.setAttribute('aria-expanded',String(opening));
+  highlight();
+ });
+}
+const links=Array.from(document.querySelectorAll('nav a'));
+function highlight(){
+  const bottom=scrollY+innerHeight>=root.scrollHeight-3;
+  const current=bottom?links[links.length-1]:links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=Math.max(135,document.querySelector("header").offsetHeight+30)).pop()||links[0];
+  for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+}
+addEventListener('scroll',highlight,{passive:true});
+addEventListener('resize',highlight);
+addEventListener('hashchange',highlight);
+highlight();
+</script>
+</body></html>
