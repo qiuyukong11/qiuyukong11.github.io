@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="QK">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="15%" x2="95%" y2="78%">
+      <stop stop-color="#f7cac9"/>
+      <stop offset=".52" stop-color="#e1d3e6"/>
+      <stop offset="1" stop-color="#91a8d0"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#sky)"/>
+  <g fill="none" stroke="#262841" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="20" cy="31" rx="11" ry="14"/>
+    <path d="M22 38 32 49M40 17V45M55 17 40 33M46 28 56 45"/>
+  </g>
+</svg>
